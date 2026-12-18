@@ -1,0 +1,56 @@
+PLANTA DISCRETIZADA (ZOH)
+R = 0.3 °C/W; C = 50.0 J/°C; tau = 15.0 s; Ts = 1.0 s
+G(z) = 0.019348/(z - 0.935507)
+Polo: z = 0.935507 (|z| < 1, estável); sem zeros finitos (zero em z = 0 se escrita em z^-1)
+Degrau discreto theta[k] = K(1 - a^k), K = 0.3
+Erro máximo dstep x analítica: 7.772e-16 °C
+Erro máximo contínua x discreta nas amostras: 1.110e-16 °C
+
+CONTROLE (referência 45 °C, perturbação P = 100 W, theta(0) = 0)
+Caso linear ideal, validado contra dlsim (erro máximo):
+  P: Kp = 5.0, Ki = 0.0, Kd = 0.0; erro vs função de transferência = 7.105e-15 °C
+  PI: Kp = 5.0, Ki = 0.6, Kd = 0.0; erro vs função de transferência = 1.847e-13 °C
+  PID: Kp = 5.0, Ki = 0.6, Kd = 5.0; erro vs função de transferência = 1.741e-13 °C
+
+Polos de malha fechada:
+  P: polos = [0.8388]; |z| = 0.8388
+    - polo real z = 0.8388: tau equivalente = 5.69 s
+  PI: polos = [0.9136+0.0643j 0.9136-0.0643j]; |z| = 0.9158, 0.9158
+    - par complexo |z| = 0.9158: wn = 0.1126 rad/s, zeta = 0.781
+  PID: polos = [ 0.9218+0.0657j  0.9218-0.0657j -0.1133+0.j    ]; |z| = 0.9242, 0.9242, 0.1133
+    - par complexo |z| = 0.9242: wn = 0.1062 rad/s, zeta = 0.742
+    - polo real negativo z = -0.1133 (alternante)
+
+INDICADORES (caso linear ideal)
+Controlador | T final (°C) | Erro regime (°C) | Mp (%) | Tp (s) | Ts 2% (s) | |u| máx (W)
+Malha aberta | 55.00 | +10.00 | 0.00 | - | 59 | -
+P | 49.00 | +4.00 | 0.00 | - | 23 | 100.0
+PI | 45.00 | +0.00 | 30.27 | 17 | 45 | 112.0
+PID | 45.00 | +0.00 | 30.52 | 18 | 47 | 112.0
+Obs.: no caso linear u pode ficar negativo (aquecer), o que não é fisicamente realizável; o caso realista corrige isso.
+
+CASO REALISTA (sensor + ruído + ADC + saturação + anti-windup)
+ADC: 10 bits, 0-5.0 V, 0.4883 °C por nível; ruído sigma = 0.2 °C; u em [0, 80.0] W; filtro da derivada alfa = 0.8
+Janela de regime: t >= 100 s
+Controlador | T média (°C) | Erro médio (°C) | Desvio-padrão T (°C) | u médio (W) | Desvio-padrão u (W)
+P | 49.16 | +4.16 | 0.033 | 19.52 | 1.12
+PI | 45.29 | +0.29 | 0.045 | 32.42 | 1.24
+PID (derivada bruta) | 45.27 | +0.27 | 0.057 | 32.56 | 2.86
+PID (derivada filtrada) | 45.26 | +0.26 | 0.064 | 32.58 | 1.51
+Ts 2% (realista) P: 29 s; Mp: 0.33%
+Ts 2% (realista) PI: 49 s; Mp: 13.01%
+Ts 2% (realista) PID (derivada bruta): 51 s; Mp: 12.86%
+Ts 2% (realista) PID (derivada filtrada): 54 s; Mp: 12.52%
+
+INFLUÊNCIA DO PERÍODO DE AMOSTRAGEM (maior |z| dos polos)
+Ts (s) | Planta | P | PI | PID
+0.05 | 0.9967 | 0.9917 | 0.9958 | 0.9962
+0.1 | 0.9934 | 0.9834 | 0.9917 | 0.9924
+0.25 | 0.9835 | 0.9587 | 0.9791 | 0.9811
+0.5 | 0.9672 | 0.9180 | 0.9581 | 0.9621
+1 | 0.9355 | 0.8388 | 0.9158 | 0.9242
+2 | 0.8752 | 0.6879 | 0.8294 | 0.8481
+5 | 0.7165 | 0.2913 | 0.5397 | 0.6183
+10 | 0.5134 | 0.2165 | 0.5137 | 0.7644
+20 | 0.2636 | 0.8410 | 2.7932 | 2.8839
+40 | 0.0695 | 1.3263 | 7.2100 | 7.2540

@@ -1,0 +1,24 @@
+VALIDAÇÃO NUMÉRICA (SciPy)
+R = 0.3 °C/W; C = 50.0 J/°C; tau = 15.0 s
+Polos: [-0.06666667]; zeros: []
+t10 = 1.580408 s; t90 = 34.538776 s
+Tr = 32.958369 s; Ts (2%) = 58.680345 s
+Tp: sem pico finito; Mp: 0% (resposta monótona)
+Tr numérico (interpolação): 32.958363 s; Ts numérico: 58.680365 s
+Regime: 0.30 °C (1 W); 55.00 °C absolutos (100 W)
+Erros absolutos máximos em 0–120 s, passo 0,05 s:
+Impulso: 1.145e-16 °C/J
+Degrau unitário: 7.550e-15 °C
+Degrau 100 W: 4.192e-13 °C
+
+ANÁLISE DE SENSIBILIDADE
+R (°C/W) | C (J/°C) | P (W) | T final (°C) | Ts (s) | erro máximo (°C)
+0.20 | 50 | 100 | 45.00 | 39.12 | 1.315e-13
+0.30 | 50 | 100 | 55.00 | 58.68 | 4.157e-13
+0.40 | 50 | 100 | 65.00 | 78.24 | 3.979e-13
+0.30 | 30 | 100 | 55.00 | 35.21 | 4.725e-13
+0.30 | 50 | 100 | 55.00 | 58.68 | 4.157e-13
+0.30 | 70 | 100 | 55.00 | 82.15 | 5.329e-13
+0.30 | 50 | 50 | 40.00 | 58.68 | 2.078e-13
+0.30 | 50 | 100 | 55.00 | 58.68 | 4.157e-13
+0.30 | 50 | 150 | 70.00 | 58.68 | 6.466e-13
